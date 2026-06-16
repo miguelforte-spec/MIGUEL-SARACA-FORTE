@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agro Forte e Futuro Sustentável</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f9f4;
+    color:#333;
+}
+
+header{
+    background:linear-gradient(90deg,#2e7d32,#66bb6a);
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+section{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#2e7d32;
+}
+
+.quiz button{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    margin:5px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.quiz button:hover{
+    background:#1b5e20;
+}
+
+#resultado{
+    font-weight:bold;
+    margin-top:15px;
+    font-size:18px;
+}
+
+footer{
+    text-align:center;
+    background:#2e7d32;
+    color:white;
+    padding:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🌱 Agro Forte e Futuro Sustentável</h1>
+    <p>Tecnologia, produção e sustentabilidade para alimentar o mundo.</p>
+</header>
+
+<section>
+
+<div class="card">
+    <h2>Sobre o Agro Sustentável</h2>
+    <p>
+        O agronegócio moderno utiliza tecnologia, irrigação inteligente,
+        energias renováveis e preservação ambiental para aumentar a produção
+        sem comprometer os recursos naturais das futuras gerações.
+    </p>
+</div>
+
+<div class="card">
+    <h2>📊 Produção Agrícola Sustentável</h2>
+    <canvas id="grafico1"></canvas>
+</div>
+
+<div class="card">
+    <h2>📈 Investimentos em Sustentabilidade</h2>
+    <canvas id="grafico2"></canvas>
+</div>
+
+<div class="card quiz">
+    <h2>🎯 Quiz Agro Forte</h2>
+
+    <p><strong>1. Qual prática ajuda a preservar o solo?</strong></p>
+
+    <button onclick="responder(true)">Rotação de culturas</button>
+    <button onclick="responder(false)">Desmatamento excessivo</button>
+    <button onclick="responder(false)">Queimadas frequentes</button>
+
+    <div id="resultado"></div>
+</div>
+
+</section>
+
+<footer>
+    Agro Forte e Futuro Sustentável © 2026
+</footer>
+
+<script>
+// Gráfico 1
+new Chart(document.getElementById('grafico1'), {
+    type: 'bar',
+    data: {
+        labels: ['2022', '2023', '2024', '2025', '2026'],
+        datasets: [{
+            label: 'Produção Sustentável (%)',
+            data: [45, 55, 65, 75, 90],
+            backgroundColor: '#4CAF50'
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+// Gráfico 2
+new Chart(document.getElementById('grafico2'), {
+    type: 'line',
+    data: {
+        labels: ['2022', '2023', '2024', '2025', '2026'],
+        datasets: [{
+            label: 'Investimento em Tecnologia Verde',
+            data: [10, 20, 35, 50, 70],
+            borderColor: '#2E7D32',
+            backgroundColor: '#81C784',
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+// Quiz
+function responder(correta){
+    const resultado = document.getElementById("resultado");
+
+    if(correta){
+        resultado.innerHTML =
+        "✅ Correto! A rotação de culturas melhora a fertilidade e reduz pragas.";
+        resultado.style.color = "green";
+    }else{
+        resultado.innerHTML =
+        "❌ Resposta incorreta. A prática sustentável é a rotação de culturas.";
+        resultado.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
